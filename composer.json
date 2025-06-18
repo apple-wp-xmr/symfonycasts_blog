@@ -2,9 +2,10 @@
     "type": "project",
     "license": "proprietary",
     "require": {
-        "php": "^7.2.5",
+        "php": "^7.3.0 || ^8.0.0",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "knplabs/knp-markdown-bundle": "^1.10",
         "sensio/framework-extra-bundle": "^5.5",
         "symfony/asset": "5.0.*",
         "symfony/console": "5.0.*",
@@ -30,7 +31,7 @@
         },
         "sort-packages": true,
         "platform": {
-            "php": "7.4.9"
+            "php": "7.4.33"
         },
         "allow-plugins": {
             "symfony/flex": true
