@@ -38,6 +38,7 @@ class QuestionController extends AbstractController
         ];
 
         $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
+
         $parsedQuestionText = $cache->get('markdown_' . md5($questionText), function () use ($markdownParser, $questionText) {
             return $markdownParser->transformMarkdown($questionText);
         });
