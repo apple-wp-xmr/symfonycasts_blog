@@ -6,8 +6,13 @@ use Knp\Bundle\MarkdownBundle\MarkdownParserInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Contracts\Cache\CacheInterface;
 use Twig\Environment;
+use Symfony\Contracts\Cache\CacheInterface;
+
+
+#this is test time
+
+use Symfony\Bundle\FrameworkBundle\Controller\RedirectController;
 
 class QuestionController extends AbstractController
 {
@@ -39,10 +44,12 @@ class QuestionController extends AbstractController
 
         $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
 
+        dd($cache);
+
+
         $parsedQuestionText = $cache->get('markdown_' . md5($questionText), function () use ($markdownParser, $questionText) {
             return $markdownParser->transformMarkdown($questionText);
         });
-
 
         return $this->render('question/show.html.twig', [
             'question' => ucwords(str_replace('-', ' ', $slug)),
