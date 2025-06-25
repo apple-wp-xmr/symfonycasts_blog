@@ -12,8 +12,8 @@ class MarkdownHelper
 
     public function __construct(MarkdownParserInterface $markdownParser, CacheInterface $cache)
     {
-        $this->$markdownParser = $markdownParser;
-        $this->$cache = $cache;
+        $this->markdownParser = $markdownParser;
+        $this->cache = $cache;
     }
 
     public function parse(string $source): string
