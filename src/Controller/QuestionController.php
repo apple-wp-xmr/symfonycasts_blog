@@ -72,8 +72,16 @@ EOF
     /**
      * @Route("/questions/{slug}", name="app_question_show")
      */
-    public function show($slug, MarkdownHelper $markdownHelper)
+    public function show($slug, MarkdownHelper $markdownHelper, EntityManagerInterface $entityManager)
     {
+        $repository = $entityManager->getRepository(Question::class);
+        /** @var  Question|null $question */
+        $question = $repository->findOneBy(['slug' => $slug]);
+
+        if (!$question) {
+            throw $this->createNotFoundException(sprintf('No question found for slug %s', $slug));
+        }
+
         $answers = [
             'Make sure your cat is sitting `purrrfectly` still 🤣',
             'Honestly, I like furry shoes better than MY cat',
