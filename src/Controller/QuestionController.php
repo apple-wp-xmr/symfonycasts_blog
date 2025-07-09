@@ -21,16 +21,20 @@ class QuestionController extends AbstractController
     /**
      * @Route("/", name="app_homepage")
      */
-    public function homepage(Environment $twigEnvironment)
+    public function homepage(EntityManagerInterface $entityManager)
     {
-        //
+
+        $repository = $entityManager->getRepository(Question::class);
+        $questions = $repository->findAll();
         // // fun example of using the Twig service directly!
         // $html = $twigEnvironment->render('question/homepage.html.twig');
 
         // return new Response($html);
         // 
 
-        return $this->render('question/homepage.html.twig');
+        return $this->render('question/homepage.html.twig', [
+            'questions' => $questions
+        ]);
     }
 
     /**
@@ -88,15 +92,15 @@ EOF
             'Maybe... try saying the spell backwards?',
         ];
 
-        $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
-        $parsedQuestionText = $markdownHelper->parse($questionText);
+        // $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
+        // $parsedQuestionText = $markdownHelper->parse($questionText);
 
 
 
         return $this->render('question/show.html.twig', [
-            'question' => ucwords(str_replace('-', ' ', $slug)),
+            'question' => $question,
             'answers' => $answers,
-            'questionText' => $parsedQuestionText
+            // 'questionText' => $parsedQuestionText
         ]);
     }
 }
