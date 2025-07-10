@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Question;
+use App\Repository\QuestionRepository;
 use App\Service\MarkdownHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,16 +22,19 @@ class QuestionController extends AbstractController
     /**
      * @Route("/", name="app_homepage")
      */
-    public function homepage(EntityManagerInterface $entityManager)
+    public function homepage(QuestionRepository $repository)
     {
+        // we used EntityManager to get this $entityManager instance
+        // $repository = $entityManager->getRepository(Question::class);
 
-        $repository = $entityManager->getRepository(Question::class);
-        $questions = $repository->findAll();
+        // $questions = $repository->findBy([], ['askedAt' => 'DESC']);
+        $questions = $repository->findAllAskedOrderByNewest();
         // // fun example of using the Twig service directly!
         // $html = $twigEnvironment->render('question/homepage.html.twig');
 
         // return new Response($html);
         // 
+
 
         return $this->render('question/homepage.html.twig', [
             'questions' => $questions
