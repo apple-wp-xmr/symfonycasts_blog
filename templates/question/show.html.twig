@@ -15,6 +15,17 @@
                                     {{ question.askedAt | ago }}
                                     {%else%} (unpublished) {%endif%}
                                 </small>
+                                <form action="{{ path('app_question_vote', { slug: question.slug }) }}" method="POST">
+                                    <div class="vote-arrows vote-arrows-alt flex-fill pt-2" style="min-width: 90px">
+                                        <button class="vote-up btn btn-link p-0" href="#" name="direction" value="up">
+                                            <i class="far fa-arrow-alt-circle-up fa-2x text-secondary"></i>
+                                        </button>
+                                        <button class="vote-down btn btn-link p-0" href="#" name="direction" value="down">
+                                            <i class="far fa-arrow-alt-circle-down fa-2x text-secondary"></i>
+                                        </button>
+                                        <span>{{ question.votesString }}</span>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                         <div class="col">
@@ -52,7 +63,7 @@
                 <div class="vote-arrows flex-fill pt-2 js-vote-arrows" style="min-width: 90px">
                     <a class="vote-up" href="#" data-direction="up"><i class="far fa-arrow-alt-circle-up"></i></a>
                     <a class="vote-down" href="#" data-direction="down"><i class="far fa-arrow-alt-circle-down"></i></a>
-                    <span>+ <span class="js-vote-total">6</span></span>
+                    <span>+ <span class="js-vote-total">3</span></span>
                 </div>
             </div>
         </li>

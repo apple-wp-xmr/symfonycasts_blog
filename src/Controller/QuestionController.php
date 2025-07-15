@@ -16,6 +16,7 @@ use Twig\Environment;
 #this is test time
 
 use Symfony\Bundle\FrameworkBundle\Controller\RedirectController;
+use Symfony\Component\HttpFoundation\Request;
 
 class QuestionController extends AbstractController
 {
@@ -65,6 +66,8 @@ EOF
             $question->setAskedAt(new \DateTime(sprintf('-%d days', rand(1, 100))));
         }
 
+        $question->setVotes(rand(-20, 50));
+
 
         $entityManager->persist($question);
         $entityManager->flush();
@@ -80,15 +83,18 @@ EOF
     /**
      * @Route("/questions/{slug}", name="app_question_show")
      */
-    public function show($slug, MarkdownHelper $markdownHelper, EntityManagerInterface $entityManager)
+    public function show(Question $question, MarkdownHelper $markdownHelper, EntityManagerInterface $entityManager)
     {
-        $repository = $entityManager->getRepository(Question::class);
-        /** @var  Question|null $question */
-        $question = $repository->findOneBy(['slug' => $slug]);
+        // if ($this->isDebug) {
+        //     $this->logger->info('We are in debug mode!');
+        // }
+        // $repository = $entityManager->getRepository(Question::class);
+        // /** @var  Question|null $question */
+        // $question = $repository->findOneBy(['slug' => $slug]);
 
-        if (!$question) {
-            throw $this->createNotFoundException(sprintf('No question found for slug %s', $slug));
-        }
+        // if (!$question) {
+        //     throw $this->createNotFoundException(sprintf('No question found for slug %s', $slug));
+        // }
 
         $answers = [
             'Make sure your cat is sitting `purrrfectly` still 🤣',
@@ -106,5 +112,22 @@ EOF
             'answers' => $answers,
             // 'questionText' => $parsedQuestionText
         ]);
+    }
+
+    /**
+     * 
+     * @Route("/questions/{slug}/vote", name="app_question_vote", methods="POST")
+     */
+    public function QuestionVote(Question $question, Request $request)
+    {
+        $direction = $request->request->get('direction');
+
+        if ($direction === 'up') {
+            $question->setVotes($question->getVotes() + 1);
+        } elseif ($direction === 'down') {
+            $question->setVotes($question->getVotes() - 1);
+        }
+
+        dd($question);
     }
 }
