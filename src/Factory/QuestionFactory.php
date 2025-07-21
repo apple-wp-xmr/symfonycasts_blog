@@ -40,10 +40,10 @@ final class QuestionFactory extends ModelFactory
     {
         return [
             // TODO add your default values here (https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories)
-            'name' => self::faker()->word(3),
-            'slug' => self::faker()->text(30),
-            'question' => self::faker()->text(),
-            'askedAt' => rand(1, 10) > 2 ? new \DateTime(sprintf('-%d days', rand(1, 100))) : null,
+            'name' => self::faker()->realText(40),
+            // 'slug' => self::faker()->slug,
+            'question' => self::faker()->paragraphs(rand(1, 4), true),
+            'askedAt' => rand(1, 10) > 2 ? self::faker()->dateTimeBetween('-100 days', '-1 minute') : null,
             'votes' => self::faker()->randomNumber(),
         ];
     }
@@ -52,8 +52,7 @@ final class QuestionFactory extends ModelFactory
     {
         // see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
         return $this
-            // ->afterInstantiate(function(Question $question): void {})
-        ;
+            ->afterInstantiate(function (Question $question): void {});
     }
 
     protected static function getClass(): string
