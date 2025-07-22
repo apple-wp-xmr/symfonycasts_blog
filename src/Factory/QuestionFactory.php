@@ -7,6 +7,8 @@ use App\Repository\QuestionRepository;
 use Zenstruck\Foundry\RepositoryProxy;
 use Zenstruck\Foundry\ModelFactory;
 use Zenstruck\Foundry\Proxy;
+use Symfony\Component\String\Slugger\AsciiSlugger;
+
 
 /**
  * @extends ModelFactory<Question>
@@ -36,6 +38,11 @@ final class QuestionFactory extends ModelFactory
         // TODO inject services if required (https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services)
     }
 
+    public function unpublished(): self
+    {
+        return $this->addState(['askedAt' => null]);
+    }
+
     protected function getDefaults(): array
     {
         return [
@@ -43,7 +50,8 @@ final class QuestionFactory extends ModelFactory
             'name' => self::faker()->realText(40),
             // 'slug' => self::faker()->slug,
             'question' => self::faker()->paragraphs(rand(1, 4), true),
-            'askedAt' => rand(1, 10) > 2 ? self::faker()->dateTimeBetween('-100 days', '-1 minute') : null,
+            // 'askedAt' => rand(1, 10) > 2 ? self::faker()->dateTimeBetween('-100 days', '-1 minute') : null,
+            'askedAt' => self::faker()->dateTimeBetween('-100 days', '-1 minute'),
             'votes' => self::faker()->randomNumber(),
         ];
     }
@@ -52,7 +60,12 @@ final class QuestionFactory extends ModelFactory
     {
         // see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
         return $this
-            ->afterInstantiate(function (Question $question): void {});
+            ->afterInstantiate(function (Question $question): void {
+                if (!$question->getSlug()) {
+                    $slugger = new AsciiSlugger();
+                    $question->setSlug($slugger->slug($question->getName()));
+                }
+            });
     }
 
     protected static function getClass(): string
