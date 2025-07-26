@@ -12,6 +12,7 @@
         "knplabs/knp-markdown-bundle": "^1.10",
         "knplabs/knp-time-bundle": "1.16.0",
         "sensio/framework-extra-bundle": "^5.5",
+        "stof/doctrine-extensions-bundle": "1.5.0",
         "symfony/asset": "5.0.*",
         "symfony/console": "5.0.*",
         "symfony/debug-bundle": "5.0.*",
@@ -82,7 +83,7 @@
     },
     "extra": {
         "symfony": {
-            "allow-contrib": false,
+            "allow-contrib": true,
             "require": "5.0.*"
         }
     }
