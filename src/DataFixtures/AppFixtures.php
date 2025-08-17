@@ -2,9 +2,11 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Answer;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use App\Entity\Question;
+use App\Factory\AnswerFactory;
 use App\Factory\QuestionFactory;
 
 class AppFixtures extends Fixture
@@ -36,5 +38,9 @@ class AppFixtures extends Fixture
 
         QuestionFactory::new()->createMany(20);
         QuestionFactory::new()->unpublished()->createMany(5);
+
+        AnswerFactory::createMany(100);
+
+        $manager->flush();
     }
 }
