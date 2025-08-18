@@ -36,10 +36,15 @@ class AppFixtures extends Fixture
         //         $manager->persist($question);
         //         $manager->flush();
 
-        QuestionFactory::new()->createMany(20);
-        QuestionFactory::new()->unpublished()->createMany(5);
+        $questions =  QuestionFactory::new()->createMany(20);
 
-        AnswerFactory::createMany(100);
+        QuestionFactory::new()->unpublished()->many(5)->create();
+
+        AnswerFactory::createMany(30, function () use ($questions){
+            return [
+                'question' => $questions[array_rand($questions)],
+            ];
+        });
 
         $manager->flush();
     }
