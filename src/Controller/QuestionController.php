@@ -3,19 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Question;
+use App\Repository\AnswerRepository;
 use App\Repository\QuestionRepository;
-use App\Service\MarkdownHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Twig\Environment;
 
-
-
-#this is test time
-
-use Symfony\Bundle\FrameworkBundle\Controller\RedirectController;
 use Symfony\Component\HttpFoundation\Request;
 
 class QuestionController extends AbstractController
@@ -23,7 +17,7 @@ class QuestionController extends AbstractController
     /**
      * @Route("/", name="app_homepage")
      */
-    public function homepage(QuestionRepository $repository)
+    public function homepage(QuestionRepository $repository): Response
     {
         // we used EntityManager to get this $entityManager instance
         // $repository = $entityManager->getRepository(Question::class);
@@ -85,7 +79,7 @@ class QuestionController extends AbstractController
     /**
      * @Route("/questions/{slug}", name="app_question_show")
      */
-    public function show(Question $question, MarkdownHelper $markdownHelper, EntityManagerInterface $entityManager)
+    public function show(Question $question, AnswerRepository $answerRepository)
     {
         // if ($this->isDebug) {
         //     $this->logger->info('We are in debug mode!');
@@ -98,11 +92,13 @@ class QuestionController extends AbstractController
         //     throw $this->createNotFoundException(sprintf('No question found for slug %s', $slug));
         // }
 
-        $answers = [
-            'Make sure your cat is sitting `purrrfectly` still 🤣',
-            'Honestly, I like furry shoes better than MY cat',
-            'Maybe... try saying the spell backwards?',
-        ];
+        $answers = $question->getAnswers();
+
+        foreach ($answers as $answer) {
+            dd($answer);
+        }
+
+
 
         // $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
         // $parsedQuestionText = $markdownHelper->parse($questionText);
