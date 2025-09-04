@@ -92,12 +92,6 @@ class QuestionController extends AbstractController
         //     throw $this->createNotFoundException(sprintf('No question found for slug %s', $slug));
         // }
 
-        $answers = $question->getAnswers();
-
-        foreach ($answers as $answer) {
-            dd($answer);
-        }
-
 
 
         // $questionText = 'Ive been turned into a cat, any *thoughts* on how to turn back? While I\'m **adorable**, I don\'t really care for cat food.';
@@ -106,14 +100,12 @@ class QuestionController extends AbstractController
 
 
         return $this->render('question/show.html.twig', [
-            'question' => $question,
-            'answers' => $answers,
+            'question' => $question
             // 'questionText' => $parsedQuestionText
         ]);
     }
 
     /**
-     * 
      * @Route("/questions/{slug}/vote", name="app_question_vote", methods="POST")
      */
     public function QuestionVote(Question $question, Request $request, EntityManagerInterface $entity_manager)
@@ -128,7 +120,7 @@ class QuestionController extends AbstractController
 
         $entity_manager->flush();
 
-        return $this->redirectToRoute('app_question_show', [
+        return $this->redirectToRoute('questions{show}', [
             'slug' => $question->getSlug()
         ]);
     }

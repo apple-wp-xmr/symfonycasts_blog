@@ -1,8 +1,13 @@
 {
     "devDependencies": {
+        "@babel/compat-data": "^7.28.0",
+        "@babel/core": "^7.28.3",
+        "@babel/preset-env": "^7.28.3",
         "@symfony/webpack-encore": "^0.28.2",
+        "babel-loader": "^8.4.1",
         "bootstrap": "^4.4.1",
-        "core-js": "^3.0.0",
+        "core-js": "^3.45.1",
+        "cross-env": "^10.0.0",
         "jquery": "^3.4.1",
         "regenerator-runtime": "^0.13.2",
         "webpack-notifier": "^1.6.0"
@@ -10,9 +15,12 @@
     "license": "UNLICENSED",
     "private": true,
     "scripts": {
-        "dev-server": "encore dev-server",
-        "dev": "encore dev",
-        "watch": "encore dev --watch",
-        "build": "encore production --progress"
+        "dev-server": "cross-env NODE_OPTIONS=--openssl-legacy-provider encore dev-server",
+        "dev":        "cross-env NODE_OPTIONS=--openssl-legacy-provider encore dev",
+        "watch":      "cross-env NODE_OPTIONS=--openssl-legacy-provider encore dev --watch",
+        "build":      "cross-env NODE_OPTIONS=--openssl-legacy-provider encore production --progress"
+    },
+    "dependencies": {
+        "axios": "^1.11.0"
     }
 }
