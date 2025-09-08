@@ -61,6 +61,7 @@
                     <p>-- {{ answer.username }}</p>
                 </div>
                 <div class="vote-arrows flex-fill pt-2 js-vote-arrows" style="min-width: 90px">
+                    <small>{{ answer.createdAt|ago }}</small>
                     <a class="vote-up" href="#" data-direction="up" data-id="{{ answer.id }}"><i class="far fa-arrow-alt-circle-up"></i></a>
                     <a class="vote-down" href="#" data-direction="down" data-id="{{ answer.id }}"><i class="far fa-arrow-alt-circle-down"></i></a>
                     <span>+ <span class="js-vote-total">{{ answer.votes }}</span></span>
