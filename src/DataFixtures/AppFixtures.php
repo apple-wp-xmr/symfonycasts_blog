@@ -40,11 +40,19 @@ class AppFixtures extends Fixture
 
         QuestionFactory::new()->unpublished()->many(5)->create();
 
-        AnswerFactory::createMany(30, function () use ($questions){
+        AnswerFactory::createMany(100, function () use ($questions){
             return [
                 'question' => $questions[array_rand($questions)],
             ];
         });
+
+        AnswerFactory::new(
+            function () use ($questions){
+                return [
+                    'question' => $questions[array_rand($questions)],
+                ];
+            }
+        )->needsApproval()->many(20)->create();
 
 
 
