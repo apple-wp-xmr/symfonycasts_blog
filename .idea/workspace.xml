@@ -7,6 +7,11 @@
     <list default="true" id="43b30d4b-ee92-44c1-a387-12dc8c75f796" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/AnswerController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/AnswerController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Entity/Answer.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Answer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repository/AnswerRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repository/AnswerRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/answer/popularAnswers.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/answer/popularAnswers.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/question/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/question/show.html.twig" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -212,7 +217,10 @@
       <workItem from="1757171831168" duration="682000" />
       <workItem from="1757189060481" duration="2232000" />
       <workItem from="1757312301469" duration="20956000" />
-      <workItem from="1757485422589" duration="682000" />
+      <workItem from="1757485422589" duration="859000" />
+      <workItem from="1757486729504" duration="29000" />
+      <workItem from="1757582954297" duration="1199000" />
+      <workItem from="1757673115556" duration="8596000" />
     </task>
     <servers />
   </component>
