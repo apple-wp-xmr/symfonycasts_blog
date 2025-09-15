@@ -6,8 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="43b30d4b-ee92-44c1-a387-12dc8c75f796" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Question.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Question.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Tag.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Tag.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/DataFixtures/AppFixtures.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/DataFixtures/AppFixtures.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -219,7 +218,9 @@
       <workItem from="1757582954297" duration="1199000" />
       <workItem from="1757673115556" duration="8596000" />
       <workItem from="1757790045534" duration="1344000" />
-      <workItem from="1757857287263" duration="1750000" />
+      <workItem from="1757857287263" duration="1869000" />
+      <workItem from="1757861782374" duration="42000" />
+      <workItem from="1757926854737" duration="2755000" />
     </task>
     <servers />
   </component>
