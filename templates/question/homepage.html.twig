@@ -20,6 +20,9 @@
                         <div class="col-2 text-center">
                             <img src="{{ asset('images/tisha.png') }}" width="100" height="100" alt="Tisha avatar" />
                             <div>{{ question.votesString }}</div>
+                            {% for tag in question.tags %}
+                                <span class="badge rounded-pill bg-light text-dark">{{ tag.name }}</span>
+                            {% endfor %}
                         </div>
                         <div class="col">
                             <a class="q-title" href="{{ path('app_question_show', { slug: question.slug }) }}"
