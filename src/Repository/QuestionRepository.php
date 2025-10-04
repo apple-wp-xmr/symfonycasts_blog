@@ -56,8 +56,9 @@ class QuestionRepository extends ServiceEntityRepository
     {
         return $this->addAskedQueryBuilder()
             ->orderBy('q.askedAt', 'DESC')
-            ->leftJoin('q.tags', 'tag')
-            ->addSelect('tag')
+            ->leftJoin('q.questionTags', 'question_tag')
+            ->innerJoin('question_tag.tag', 'tag')
+            ->addSelect(['tag', 'question_tag'])
             ->getQuery()
             ->getResult()
         ;
