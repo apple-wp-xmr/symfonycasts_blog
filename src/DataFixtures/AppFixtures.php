@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 
+use App\Factory\QuestionTagFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use App\Factory\TagFactory;
@@ -16,9 +17,14 @@ class AppFixtures extends Fixture
 
         TagFactory::createMany(100);
 
+
         $questions =  QuestionFactory::new()->createMany(20, function(){
            return  [
-                'tags' => TagFactory::randomRange(0, 5)
+                'questionTags' => QuestionTagFactory::new(function(){
+                    return [
+                        'tag' => TagFactory::random(),
+                    ];
+                })->many(1, 5)
            ];
         });
 
